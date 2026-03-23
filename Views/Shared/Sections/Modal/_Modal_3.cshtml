@@ -1,0 +1,23 @@
+﻿@page
+@model GestionaleQuadriTest.Views.Shared.Sections.Modal._Modal_3Model
+@{
+    <div id="myModal3" class="modals-pdf">
+        <!-- Modal content -->
+        <div class="modal-contents">
+            <div class="modal-header">
+                @*<span class="close">&times;</span>*@
+                <h5 id="nome-file-modale"></h5>
+
+                <a class="btn btn-primary" id="button-view-pdf" href="" target="_blank" role="button" >APRI IN ALTRA PAGINA</a>
+                <button type="button" class="btn-close close" data-bs-dismiss="modals" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="modal-body-3">
+                <iframe id="view-pdf" src="" width="100%" height="700"></iframe>
+                @*<embed id="view-pdf" src="" type="application/pdf" />*@
+            </div>
+            <div class="modal-footer">
+                @* <h3>Modal Footer</h3> *@
+            </div>
+        </div>
+    </div>
+}

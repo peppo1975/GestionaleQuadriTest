@@ -1,0 +1,78 @@
+﻿<div id="myModal2" class="modals">
+    <!-- Modal content -->
+    <div class="modal-contents">
+        <div class="modal-header">
+            @*<span class="close">&times;</span>*@
+            <h2 id="nome-cliente-modale">Modal Header</h2>
+
+            <button type="button" class="btn-close close" data-bs-dismiss="modals" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <div id="dettagli-commessa">
+                <div id="row_commessa" position="0"></div>
+                <br />
+                <div class="row">
+                    <div class="col-lg-4">
+                        <form>
+                            <div class="form-group">
+
+                                <label>NOME COMMESSA</label>
+                                <input type="text" class="form-control" id="nome-commessa-input">
+
+
+                            </div>
+                            <div class="form-group" id="input_commessa_bticino" style="display:none">
+                                <label>COMMESSA BTICINO</label>
+                                <div class="input-group">
+                                    <span class="input-group-text" id="span-anno"></span>
+                                    <input type="text" valore="commessa_bticino" name="commessa_bticino" id="commessa_bticino" class="form-control info_commessa">
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <form>
+                            <div class="form-group">
+                                <label>NOTE</label>
+                                <textarea class="form-control" name="note" id="note-commessa" rows="4"></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col-lg">
+                                <button type="button" class="btn btn-primary" id="button-save" value="0">SALVA INFO COMMESSA</button>
+                            </div>
+                            <div class="col-lg">
+                                <div class="alert alert-success" role="alert" id="result-edit-commessa" style="display:none">
+                                    @*A simple primary alert—check it out!*@
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        @*<form>
+                                <div class="form-group">
+                                    <label>NOTE</label>
+                                    <textarea class="form-control" name="note" id="note-commessa" rows="4"></textarea>
+                                </div>
+                            </form>*@
+                    </div>
+
+                </div>
+
+            </div>
+            <div id="modal-body-2">
+
+            </div>
+            <p>INFO COMMESSA</p>
+
+        </div>
+        <div class="modal-footer">
+            @* <h3>Modal Footer</h3> *@
+        </div>
+    </div>
+</div>

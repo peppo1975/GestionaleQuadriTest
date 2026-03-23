@@ -1,0 +1,101 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg">
+                        <!-- <form> -->
+                        <div class="mb-3">
+                            <label class="form-label" for="operatore">USERNAME</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="username"
+                                   placeholder="Operatore">
+                            <br />
+                            <label class="form-label" for="operatore">SEDE</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="sede"
+                                   placeholder="Sede">
+                            <br />
+                            <label class="form-label" for="operatore">PASSWORD</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="password"
+                                   placeholder="Password">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary mb-4" id="utente_send" disabled>INVIA</button>
+                        <!-- </form> -->
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+</div>
+<!-- [ Main Content ] end -->
+
+@section Scripts
+{
+    <script src="~/js/site.js"></script>
+    <script src="~/js/login.js"></script>
+    <script>
+
+        let username = document.getElementById("username");
+        let password = document.getElementById("password");
+        let sede = document.getElementById("sede");
+        let utente_send = document.getElementById("utente_send");
+        username.addEventListener("input", function () {
+
+            if (username.value.trim() !== "") {
+                utente_send.disabled = false;
+            } else {
+                utente_send.disabled = true;
+            }
+        });
+
+        utente_send.addEventListener("click", function () {
+             username = username.value;
+             password = password.value;
+             sede = sede.value;
+
+
+            sendHttpPost("/General/Authentication", { username, password, sede })
+                .then(async response => {
+                    if (response.ok) {
+
+                        let json = await response.json();
+
+                        if (json.isLogged) {
+
+                            setCookie("token", json.token, 1);
+                            setCookie("username", json.username, 1);
+                            setCookie("sede", json.sede, 1);
+
+                            window.location.href = "/Home/Index";
+                        }
+                        else {
+                            alert("Autenticazione non riuscita");
+                        }
+
+
+                    } else {
+                        console.error("Errore nell'impostazione del cookie");
+                    }
+                })
+                .catch(error => {
+                    console.error("Errore nella richiesta:", error);
+                });
+        });
+
+    </script>
+}

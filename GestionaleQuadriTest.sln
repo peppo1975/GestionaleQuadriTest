@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GestionaleQuadriTest", "GestionaleQuadriTest.csproj", "{1DC0AF3E-82FB-48D2-8E04-D2DFA1D6CE79}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1DC0AF3E-82FB-48D2-8E04-D2DFA1D6CE79}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1DC0AF3E-82FB-48D2-8E04-D2DFA1D6CE79}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1DC0AF3E-82FB-48D2-8E04-D2DFA1D6CE79}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1DC0AF3E-82FB-48D2-8E04-D2DFA1D6CE79}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0F076B4C-C83B-41C4-9BC0-D0850A843FE5}
+	EndGlobalSection
+EndGlobal

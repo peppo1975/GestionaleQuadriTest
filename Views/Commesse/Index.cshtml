@@ -1,0 +1,843 @@
+﻿@{
+    ViewData["Title"] = "Commesse";
+    var ViewCommessa = ViewData["ViewCommessa"] as ViewCommessa;
+}
+@* https://www.w3schools.com/howto/tryit.asp?filename=tryhow_js_collapsible_animate *@
+
+@await Html.PartialAsync("Sections/Modal/_CssModal")
+
+<div class="row">
+    <!-- [ daily sales section ] start -->
+    <div class="col-md-12 col-xl-12">
+
+
+        @{
+            foreach (int a in ViewCommessa.anno)
+            {
+                <div class="card pointer">
+                    <div class="card-body">
+                        <div class="row d-flex align-items-center collapsible" anno_i="@a">
+                            <div class="col-9">
+                                <h3 class="f-w-300 d-flex align-items-center m-b-0">
+                                    <strong>@a</strong>
+                                </h3>
+                            </div>
+
+                        </div>
+                        <div id="@a" class="content"></div>
+
+                    </div>
+                </div>
+
+            }
+        }
+    </div>
+    <div class="col-lg">
+        @await Html.PartialAsync("Sections/Modal/_Modal_1")
+        @await Html.PartialAsync("Sections/Modal/_Modal_2")
+        @await Html.PartialAsync("Sections/Modal/_Modal_3")
+        @await Html.PartialAsync("Sections/Modal/_Modal_4")
+    </div>
+
+</div>
+
+
+
+@section Scripts
+{
+
+    <script>
+        class Commessa {
+            static findCommessa = null;
+
+            static nomeAvviaModale;
+            static resultAvviaModale;
+            static annoAvviaModale;
+            static aziendaAvviaModale;
+            static annoAvviaModale;
+            static titoliAvviaModale;
+            static tbodyAvviaModale;
+
+            constructor() {
+
+                this.objects();
+                //let span3 = document.getElementsByClassName("close")[3];
+                //span3.onclick = function () {
+                //    modal3.style.display = "none";
+                //}
+            }
+
+            objects() {
+                this.committente = {
+                    nome_commessa: "John"
+                };
+
+
+            }
+
+            static getTbodyAvviaModale() {
+                return Commessa.tbodyAvviaModale;
+            }
+
+
+            clearAnno() {
+                var infoAzienda = document.getElementsByClassName("info-azienda");
+                Object.keys(infoAzienda).forEach((i) => {
+                    infoAzienda[i].innerHTML = "";
+                });
+            }
+
+            elencaAziende(anno, result) {
+                var id = document.getElementById(anno);
+
+                if (id.innerHTML != "") {
+                    id.innerHTML = "";
+                    return;
+                };
+
+                id.innerHTML = "";
+                var ul = document.createElement("ul");
+                ul.classList.add("list-group");
+                //ul.style.display = "none";
+                result.forEach((i) => {
+                    var li = document.createElement("li");
+                    li.classList.add("list-group-item");
+
+                    var h = document.createElement("h4");
+                    h.classList.add("pointer");
+                    // h.classList.add("text-green");
+                    h.classList.add("modal-list");
+
+                    h.innerHTML = i.nome_azienda;
+
+                    h.setAttribute("anno", anno);
+                    h.setAttribute("azienda", i.azienda);
+
+                    li.appendChild(h);
+                    ul.appendChild(li);
+                });
+
+                id.appendChild(ul);
+            }
+
+            avviaModale(modalList) {
+                var modal = document.getElementById("myModal");
+                var span = document.getElementsByClassName("close")[0];
+                var nome_azienda_modale = document.getElementById("nome-azienda-modale");
+                var modal_body = document.getElementById("modal-body");
+                var numeroRighe = 0;
+
+                let findCommessa = document.getElementById("findCommessa");
+
+                Object.keys(modalList).forEach((i) => {
+                    modalList[i].addEventListener('click', async function () {
+
+                        findCommessa.value = "";
+
+                        modal_body.innerHTML = '<div class="spinner-border" role="status"><span class="visually-hidden"></span></div >';
+                        nome_azienda_modale.innerHTML = "";
+
+                        modal.style.display = "block";
+                        document.getElementById("positionAzienda").setAttribute("position",i);
+
+                        let anno = modalList[i].getAttribute("anno");
+                        let azienda = modalList[i].getAttribute("azienda");
+                        let nome = modalList[i].innerHTML;
+                        //nome_azienda_modale.innerHTML = nome + " " + anno;
+                        const response = await fetch("/Commesse/AziendeAnnoCommesse/?anno=" + anno + "&azienda=" + azienda);
+                        const result = await response.json();
+
+
+                        numeroRighe = result.length;
+                        nome_azienda_modale.innerHTML = nome + " " + anno + "  (" + numeroRighe + ")";
+
+                        let table = document.createElement("table");
+                        let tableThead = document.createElement("thead");
+                        let tbody = document.createElement("tbody");
+
+
+
+                        table.appendChild(tbody);
+                        table.appendChild(tableThead);
+
+
+
+                        modal_body.innerHTML = "";
+                        modal_body.appendChild(table);
+                        table.classList.add("table");
+                        table.classList.add("table-striped");
+                        //table.classList.add("table-sm");
+
+
+                        let titoli = {};
+                        titoli.indice_commessa = "offerta n.";
+                        titoli.num_quadri = "n. quadri";
+                        titoli.nome_commessa = "committente";
+                        titoli.note = "note";
+                        titoli.data_ciclo_lavoro = "data ciclo lavoro";
+
+                        let theadRow = document.createElement("tr");
+                        Object.keys(titoli).forEach((j) => {
+                            let th = document.createElement("th");
+                            th.innerHTML = titoli[j];
+                            theadRow.appendChild(th);
+                        });
+
+
+                        // GLOBAL -----------------------------------
+                        Commessa.resultAvviaModale = result;
+                        Commessa.tbodyAvviaModale = tbody;
+                        Commessa.annoAvviaModale = anno;
+                        Commessa.aziendaAvviaModale = azienda;
+                        Commessa.titoliAvviaModale = titoli;
+                        Commessa.nomeAvviaModale = nome;
+                        // ------------------------------------------
+
+                        Commessa.riempiBody(tbody, result, titoli, azienda, nome, anno);
+
+                        tableThead.appendChild(theadRow);
+
+                        //  T.testRow();
+
+                    });
+
+                });
+
+                span.onclick = function () {
+                    modal.style.display = "none";
+                }
+
+                window.onclick = function (event) {
+                    if (event.target == modal) {
+                        modal.style.display = "none";
+                    }
+                }
+            }
+
+            static riempiBody(tbody, result, titoli, azienda, nome, anno) {
+                Object.keys(result).forEach((k) => {
+
+                    let row = document.createElement("tr");
+
+                    row.setAttribute("commessa_n", result[k].commessa);
+                    row.setAttribute("azienda", azienda);
+
+                    row.classList.add("row_commessa");
+                    row.classList.add("pointer");
+                    row.classList.add("text-green");
+
+                    Object.keys(titoli).forEach((j) => {
+                        let td = document.createElement("td");
+                        if (j == "indice_commessa") {
+                            td.innerHTML = T.calcolaOfferta(anno, result[k].indice_commessa, azienda);
+                        }
+                        else {
+                            td.innerHTML = result[k][j]
+                        }
+
+                        row.appendChild(td)
+                    });
+                    tbody.appendChild(row);
+
+
+
+                });
+
+                var nome_azienda_modale = document.getElementById("nome-azienda-modale");
+                nome_azienda_modale.innerHTML = "";
+                var numeroRighe = result.length;
+                nome_azienda_modale.innerHTML = nome + " " + anno + "  (" + numeroRighe + ")";
+
+
+                T.testRow();
+            }
+
+        }
+
+        class T {
+            static testRow() {
+
+                let row_commessa = document.getElementsByClassName("row_commessa");
+                let modal2 = document.getElementById("myModal2");
+                let nome_cliente_modale = document.getElementById("nome-cliente-modale");
+                let span2 = document.getElementsByClassName("close")[1];
+                let commessa_n = "";
+                let azienda = "";
+                let modal_body_2 = document.getElementById("modal-body-2");
+                let top = 0; 
+                var element = document.getElementById('myModal');
+
+
+                    Object.keys(row_commessa).forEach((i) => {
+
+                    row_commessa[i].addEventListener('click', async function (e) {
+
+                       
+                        //var position = element.getBoundingClientRect();
+                        //var x = position.left;
+                        //var y = position.top;
+
+
+                        top = element.scrollTop - element.offsetTop;
+
+                       // element.scrollTop = 300;
+
+                        commessa_n = this.getAttribute("commessa_n");
+
+                        azienda = this.getAttribute("azienda");
+
+                        const response = await fetch("/Commesse/CommessaDettaglio/" + commessa_n);
+
+                        const result = await response.json();
+
+                        //modal_body_2.innerHTML = await JSON.stringify(result);
+
+
+                        let t = new Tabella();
+
+                        await t.crea(result, azienda);
+
+                        modal2.style.display = "block";
+
+                        document.getElementById("row_commessa").setAttribute("position", i);
+
+                    });
+                });
+
+
+                span2.onclick = function () {
+                    modal2.style.display = "none";
+                    let modalList = document.getElementsByClassName("modal-list");
+                    let positionAzienda = parseInt(document.getElementById("positionAzienda").getAttribute("position"));
+                    modalList[positionAzienda].click();
+                    element.scrollTop = top;
+                    setTimeout(() => {
+                        element.scrollTop = top;
+                        //alert(top);
+                    }, 500);
+                  
+                    
+                   
+                }
+
+                window.onclick = function (event) {
+                    if (event.target == modal2) {
+                        modal2.style.display = "none";
+                    }
+                }
+            }
+
+            static calcolaOfferta(anno, indice_commessa, azienda) {
+
+                let res = "";
+                let anno_sub = anno.substring(2, 4);
+
+                switch (azienda) {
+                    case "1":
+                    case "2":
+                    case "3":
+                    case "5":
+                        res = `P/Q${indice_commessa}-${anno_sub}`;
+                        break;
+
+                    case "4":
+                        res = `COMM.${indice_commessa}-${anno_sub}`;
+                        break;
+                }
+
+                return res;
+            }
+
+        }
+
+    </script>
+    <script>
+        class Tabella {
+
+            constructor() {
+
+            }
+
+            async crea(result, azienda) {
+
+                let title = {};
+
+                let quadri_list = [];
+
+                let input_commessa_bticino = document.getElementById("input_commessa_bticino");
+                let commessa_bticino = document.getElementById("commessa_bticino");
+                let span_anno = document.getElementById("span-anno");
+
+                let allPdf = document.createElement("div");
+                allPdf.classList.add("d-flex");
+                allPdf.classList.add("justify-content-end");
+                allPdf.classList.add("mb-2");
+                let buttonPdf = document.createElement("button");
+                buttonPdf.classList.add("btn");
+                buttonPdf.classList.add("btn-sm");
+                buttonPdf.classList.add("btn-primary");
+                buttonPdf.setAttribute("id", "stampa_all_pdf_quadro");
+                buttonPdf.innerHTML = "Stampa tutti i PDF";
+                allPdf.appendChild(buttonPdf);
+                //allPdf.innerHTML = "<button class='btn btn-sm btn-primary stampa_pdf_quadro'>Stampa PDF</button>";
+
+                
+
+
+                for (var i = 0; i < Object.keys(result).length; i++) {
+                    quadri_list.push(result[i].quadro.toString());
+                    span_anno.innerHTML = result[i].anno.substring(2) + " / ";
+                    commessa_bticino.value = result[i].commessa_bticino;
+                }
+
+                switch (azienda) {
+                    case "1":
+                        title.quadro_commessa = "";
+                        title.nome_quadro = "Elenco quadri";
+                        title.num_preventivo = "N. ordine (ciclo lavoro)";
+                        title.num_ordine_bticino = "N. ordine (bticino)";
+                        title.odl = "ODL";
+                        title.indice_quadro = "MRC";
+                        title.note_quadro = "Note quadro";
+                        title.posizione_morsettiera = "Morsett.";
+                        title.posizione_risalita = "Risal.";
+                        title.note_arrivo_linea = "Note arr. lin.";
+                        title.operatore = "Operatore";
+
+                        input_commessa_bticino.style.display = null;
+                        break;
+                    default:
+
+                        title.nome_quadro = "Nome quadro";
+                        title.odl = "ODL";
+                        title.indice_quadro = "MRC";
+                        title.note_quadro = "Note quadro";
+                        title.posizione_morsettiera = "Morsett.";
+                        title.posizione_risalita = "Risal.";
+                        title.note_arrivo_linea = "Note arr. lin.";
+                        title.operatore = "Operatore";
+                        input_commessa_bticino.style.display = "none";
+                        break;
+                }
+
+                let modal_body_2 = document.getElementById("modal-body-2");
+
+                let nome_cliente_modale = document.getElementById("nome-cliente-modale");
+                let nome_commessa_input = document.getElementById("nome-commessa-input");
+                let note_commessa = document.getElementById("note-commessa");
+                let button_save = document.getElementById("button-save");
+
+
+                let table = document.createElement("table");
+                table.classList.add("table");
+                table.classList.add("table-striped");
+                //table.classList.add("table-sm");
+
+
+                let thead = document.createElement("thead");
+                let titleRow = await this.creaRighe(title, title, azienda, "th");
+                thead.appendChild(titleRow);
+                table.appendChild(thead);
+
+
+                let tbody = document.createElement("tbody");
+
+                for (var i = 0; i < Object.keys(result).length; i++) {
+                    nome_cliente_modale.innerHTML = "DETTAGLIO - " + result[i].nome_commessa;
+                    nome_commessa_input.value = result[i].nome_commessa;
+                    note_commessa.value = result[i].note_commessa;
+                    button_save.value = result[i].commessa;
+
+                    result[i].nome_commessa = null;
+                    console.log(result[i]);
+                    const rows = await this.creaRighe(title, result[i], azienda, "td");
+                    tbody.appendChild(rows);
+                }
+
+                table.appendChild(tbody);
+
+                modal_body_2.innerHTML = "";
+
+                modal_body_2.appendChild(allPdf);
+
+                modal_body_2.appendChild(table);
+
+                await this.stampa_pdf_quadro();
+
+                await this.stampa_all_pdf_quadro(quadri_list);
+
+                await this.modificaCommessa();
+
+                await this.modificaQuadro();
+
+            }
+
+            async creaRighe(rif, rowJson, azienda, cella) {
+                let tr = document.createElement("tr");
+                let lastCol = { edit: "", pdf: "" };
+
+
+                if (cella == "td") {
+                    switch (azienda) {
+                        case "1":
+                            rowJson.indice_quadro = "BT/" + rowJson.indice_quadro;
+                            break;
+                        case "2":
+                        case "3":
+                        case "5":
+                            rowJson.indice_quadro = "V/" + rowJson.indice_quadro;
+                            rowJson.odl = "QV" + rowJson.matricola_commessa.padStart(2, '0') + "/" + rowJson.quadro_commessa.toString().padStart(2, '0') + "-" + rowJson.anno.substring(2, 4);
+                            break;
+                    }
+                }
+
+                rowJson.posizione_morsettiera = rowJson.posizione_morsettiera == "0" ? "---" : rowJson.posizione_morsettiera;
+                rowJson.posizione_risalita = rowJson.posizione_risalita == "0" ? "---" : rowJson.posizione_risalita;
+
+
+                Object.keys(rif).forEach(async function (i) {
+
+
+                    const td = await document.createElement(cella);
+                    td.setAttribute("id", i + "_" + rowJson.quadro);
+                    td.innerHTML = rowJson[i];
+                    tr.appendChild(td);
+                });
+
+
+                if (cella == "td") {
+
+                    //let del = document.createElement("img");
+                    //del.setAttribute("src", "../icons/trash-2.svg");
+
+                    //let edit = document.createElement("i");
+                    let edit = document.createElement("img");
+                    //edit.classList.add("ti", "ti-edit");
+                    edit.setAttribute("quadro", rowJson.quadro);
+                    edit.setAttribute("src", "../icons/edit.svg");
+                    edit.setAttribute("width", "26");
+                    edit.classList.add("edit-quadro");
+                    edit.classList.add("pointer");
+
+
+                    let pdf = document.createElement("img");
+                    pdf.setAttribute("src", "../icons/pdf.svg");
+                    pdf.setAttribute("quadro", rowJson.quadro);
+                    pdf.setAttribute("width", 24);
+                    pdf.setAttribute("height", 24);
+                    pdf.classList.add("pointer");
+                    pdf.classList.add("stampa_pdf_quadro");
+
+
+                    lastCol.edit = edit;
+                    lastCol.pdf = pdf;
+                }
+
+                Object.keys(lastCol).forEach(async function (i) {
+
+
+                    const td = await document.createElement(cella);
+
+                    if (cella == "td") {
+                        td.appendChild(lastCol[i]);
+                    } else {
+                        td.innerHTML = lastCol[i];
+                    }
+
+                    tr.appendChild(td);
+                });
+
+                return tr;
+            }
+
+            async modificaCommessa() {
+                let button_save = document.getElementById("button-save");
+                button_save.addEventListener('click', async function () {
+                    let commessa = button_save.value;
+                    let nome_commessa = document.getElementById("nome-commessa-input").value;
+                    let note_commessa = document.getElementById("note-commessa").value;
+                    let commessa_bticino = document.getElementById("commessa_bticino").value;
+
+                    sendHttpPost("/Commesse/ModificaCommessa", { commessa, nome_commessa, note_commessa, commessa_bticino })
+                        .then(async response => {
+                            if (response.ok) {
+
+                                //let json = await response.json();
+                                document.getElementById("nome-cliente-modale").innerHTML = "DETTAGLIO - " + nome_commessa;
+                                document.getElementById("result-edit-commessa").style.display = "block";
+                                document.getElementById("result-edit-commessa").innerHTML = "Commessa modificata con successo!";
+
+                                setTimeout(function () {
+                                    document.getElementById("result-edit-commessa").style.display = "none";
+                                }, 3000);
+
+                            } else {
+                                console.error("Errore nell'impostazione del cookie");
+                            }
+                        })
+                        .catch(error => {
+                            console.error("Errore nella richiesta:", error);
+                        });
+
+
+
+                });
+            }
+
+            async modificaQuadro() {
+                let quadro = "";
+                let edit_quadro = document.getElementsByClassName("edit-quadro");
+                let modal4 = document.getElementById("myModal4");
+                let span4 = document.getElementsByClassName("close")[3];
+                let input = [
+                    "nome_quadro"
+                    , "identificativo_quadro"
+                    , "num_preventivo"
+                    , "num_ordine_bticino"
+                    , "odl"
+                    , "note"
+                    , "note_arrivo_linea"
+                ];
+
+                let edit_quadro_save = document.getElementById("edit_quadro_save"); // button
+                let edit_quadro_input = document.getElementsByClassName("edit-quadro-input"); // input
+
+                for (let i = 0; i < edit_quadro.length; i++)
+                {
+                    edit_quadro[i].addEventListener("click", async function () {
+                         quadro = edit_quadro[i].getAttribute("quadro");
+
+                        sendHttpGet("/ControlPanel/estrapolaQuadro", { quadro })
+                            .then(async response => { // qui da direttamente il json
+                                if (response.azienda) {
+                                    
+                                    
+                                    if (response.azienda == 1) {
+                                        //document.getElementsByClassName("bticino").style.display = "block";
+                                        displayClass("secsun-input", "none");
+                                        displayClass("bticino-input", "block");
+                                    }
+                                    else {
+                                        //document.getElementsByClassName("secsun").style.display = "block";
+                                        displayClass("bticino-input", "none");
+                                        displayClass("secsun-input", "block");
+                                    }
+                                    edit_quadro_save.setAttribute("value", response.quadro)  ;
+                                    response.note = response.note_quadro;
+                                    input.forEach(key => {
+                                        //document.getElementById(key).value = "";
+                                        document.getElementById(key).value = response[key];
+                                    });
+                                    
+                            } else {
+                                console.log("Errore nell'impostazione del cookie");
+                            }
+                        })
+                            .catch(error => {
+                                console.log("Errore nella richiesta:", error);
+                            });
+
+                        modal4.style.display = "block";
+
+
+                    });
+                }
+
+
+                span4.addEventListener('click', async function () {
+                    modal4.style.display = "none";
+                });
+
+                edit_quadro_save.addEventListener('click', async function () {
+                    let to_send = {
+                        quadro
+                    };
+                    let link = "/Commesse/EditQuadro";
+                    for (let i = 0; i < edit_quadro_input.length; i++) {
+                        let key = edit_quadro_input[i].getAttribute("id");
+                        to_send[key] = edit_quadro_input[i].value;
+                    }
+
+                    edit_quadro_input = document.getElementsByClassName("edit-quadro-input");
+
+                    sendHttpPost(link, to_send)
+                        .then(async response => {
+                            if (response.ok) {
+
+                                let json = await response.json();
+
+                                console.log(json.quadro);
+
+                                modal4.style.display = "none";
+
+                                //let position = parseInt(document.getElementById("row_commessa").getAttribute("position"));
+                                //document.getElementsByClassName("row_commessa")[position].dispatchEvent(new Event('click'));
+                                //return 0;
+
+                                for (let eqi = 0; eqi < edit_quadro_input.length; eqi) {
+                                    //let id_input = edit_quadro_input[eqi].getAttribute()
+                                }
+
+                            } else {
+                                console.error("Errore nell'impostazione del cookie");
+                            }
+                        })
+                        .catch(error => {
+                            console.error("Errore nella richiesta:", error);
+                        });
+
+                });
+
+            }
+
+
+            async stampa_pdf_quadro() {
+
+                let modal3 = document.getElementById("myModal3");
+
+                var stampa_pdf_quadro = document.getElementsByClassName("stampa_pdf_quadro");
+                var view_pdf = document.getElementById("view-pdf");
+                for (var iq = 0; iq < stampa_pdf_quadro.length; iq++) {
+                    stampa_pdf_quadro[iq].addEventListener('click', async function (i) {
+                        let quadro = i.srcElement.getAttribute("quadro");
+
+                        const response = await fetch("/ControlPanel/PdfBrowser", {
+                            method: "POST",
+                            headers: {
+                                'Accept': 'application/json',
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({ quadro: [quadro] })
+                        });
+                        const result = await response.json();
+                        view_pdf.setAttribute("src", result.quadro);
+                        modal3.style.display = "block";
+                        view_pdf.setAttribute("height", window.innerHeight - 110 + 40);
+                        //window.open(result.quadro, "_blank");
+
+                        document.getElementsByClassName("close")[2].addEventListener('click', function () { modal3.style.display = 'none' });
+
+                    });
+                }
+
+
+            }
+
+            async stampa_all_pdf_quadro(quadri_list) {
+                let modal3 = document.getElementById("myModal3");
+                let stampa_all_pdf_quadro = document.getElementById("stampa_all_pdf_quadro");
+                var view_pdf = document.getElementById("view-pdf");
+                var button_view_pdf = document.getElementById("button-view-pdf");
+
+                stampa_all_pdf_quadro.addEventListener('click', async function () {
+                    const response = await fetch("/ControlPanel/PdfBrowser", {
+                        method: "POST",
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ quadro: [...quadri_list] })
+                    });
+                    const result = await response.json();
+
+
+                    view_pdf.setAttribute("src", result.quadro);
+                    button_view_pdf.setAttribute("href", result.quadro);
+                    modal3.style.display = "block";
+                    view_pdf.setAttribute("height", window.innerHeight - 110 + 40);
+                    //window.open(result.quadro, "_blank");
+
+                    document.getElementsByClassName("close")[2].addEventListener('click', function () { modal3.style.display = 'none' });
+                    ;
+
+
+                });
+            }
+        }
+    </script>
+    <script>
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+            //collapse
+            let collapsible = document.getElementsByClassName("collapsible");
+            let modalList;
+            let findCommessa = document.getElementById("findCommessa");
+            const comm = new Commessa();
+
+            for (let i = 0; i < collapsible.length; i++) {
+
+                collapsible[i].addEventListener('click', async function (e) {
+                    let anno = this.getAttribute("anno_i");
+                    console.log(anno);
+                    const response = await fetch("/Commesse/AziendeAnno/" + anno);
+                    const result = await response.json();
+                    await comm.elencaAziende(anno, result);
+
+
+                    this.classList.toggle("active");
+                    var content = this.nextElementSibling;
+
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                    }
+                    else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+
+                    modalList = document.getElementsByClassName("modal-list");
+                    await comm.avviaModale(modalList);
+
+
+
+                });
+
+            }
+
+
+
+
+
+            findCommessa.addEventListener('keyup', async function (e) {
+                let search = e.srcElement.value;
+                let listRowsView = [];
+
+                await Object.keys(Commessa.resultAvviaModale).forEach(async function (i) {
+
+                    console.log(Commessa.resultAvviaModale[i]);
+
+                    let index = Commessa.resultAvviaModale[i]['nome_commessa'].toLowerCase().indexOf(search.toLowerCase());
+
+                    if (index >= 0) {
+
+                        is_present = true;
+
+                        await listRowsView.push(Commessa.resultAvviaModale[i]);
+
+                    }
+
+                });
+
+                setTimeout(async function () {
+
+                    let t = await Commessa.getTbodyAvviaModale();
+
+                    t.innerHTML = ""
+
+                    Commessa.riempiBody(Commessa.tbodyAvviaModale, listRowsView, Commessa.titoliAvviaModale, Commessa.aziendaAvviaModale, Commessa.nomeAvviaModale, Commessa.annoAvviaModale)
+
+                }, 500);
+
+
+            });
+
+        });
+
+
+
+
+
+
+
+    </script>
+}

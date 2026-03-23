@@ -1,0 +1,153 @@
+﻿@{
+    ViewData["Title"] = "Ciclo di Lavoro";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-5">
+                        <!-- <form> -->
+                        <div class="mb-3">
+                            <label class="form-label" for="operatore">NOME COMMESSA</label>
+                            <input type="text" class="form-control info_commessa" id="nome_commessa" aria-describedby="commessaHelp" valore="nome_commessa" placeholder="Cliente">
+                            <small id="commessaHelp" class="">Inserirsci il nome del cliente</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary mb-4" id="invia_ciclo_lavoro" disabled>INVIA</button>
+                        <!-- </form> -->
+                    </div>
+                    <div class="col-md-2">
+                        <h5>Per conto di:</h5>
+                        <hr>
+                        <div id="list_check">
+
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label" for="note">NOTE</label>
+                        <textarea class="form-control" id="note" rows="6"
+                                  placeholder="Enter your note..."></textarea>
+                    </div>
+                </div>
+
+                <div class="row" id="list_info">
+
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-body table-border-style">
+                <!-- <div class="table-responsive" id="lista_quadri"> -->
+                <div class="table-responsive" id="lista_quadri">
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+<!-- [ Main Content ] end -->
+
+@section Scripts
+{
+    <script src="~/js/ciclo_lavoro.js" asp-append-version="true"></script>
+    <script>
+
+
+        const cl = new CicloLavoro();
+        cl.check_aziende();
+        var temp = {};
+        let invia_ciclo_lavoro = document.getElementById("invia_ciclo_lavoro");
+        check_azienda = document.getElementsByClassName("check_azienda");
+        let nome_commessa = document.getElementById("nome_commessa");
+        let list_info = document.getElementById("list_info");
+        let lista_quadri = document.getElementById("lista_quadri");
+        let commessHelp = document.getElementById("commessaHelp");
+        let azienda
+        for (let i = 0; i < check_azienda.length; i++) {
+
+            console.log(check_azienda.item(i));
+
+            check_azienda.item(i).addEventListener("change", () => {
+                invia_ciclo_lavoro.disabled = false;
+                azienda = check_azienda.item(i).getAttribute("azienda")
+                console.log(azienda);
+                list_info.innerHTML = "";
+                lista_quadri.innerHTML = "";
+                let columns = [];
+                switch (azienda) {
+                    case "1":
+
+                        columns = [
+                            { label: "n", valore: "" }
+                            , { label: "Quadro", valore: "nome_quadro" }
+                            , { label: "N. ORDINE (CICLO LAVORO)", valore: "num_preventivo" }
+                            , { label: "N. ORDINE (BTICINO)", valore: "num_ordine_bticino" }
+                            , { label: "ODL/MATR.", valore: "odl" }
+                        ];
+
+                        list_info.appendChild(cl.odl_bticino());
+                        list_info.appendChild(cl.commessa_bticino());
+                        list_info.appendChild(cl.data());
+
+                        break;
+                    case "2":
+                    case "5":
+
+                        columns = [
+                            { label: "n", valore: "" }
+                            , { label: "Quadro", valore: "nome_quadro" }
+                            , { label: "IDENTIFICATIVO QUADRO", valore: "identificativo_quadro" }
+                            , { label: "ODL/MATR.", valore: "odl" }
+                        ];
+
+                        list_info.appendChild(cl.data());
+                        break;
+                }
+                lista_quadri.appendChild(cl.tableQuadriGeneric(columns, azienda));
+
+                if (azienda == "1") {
+                    cl.odl_bticino_event();
+                }
+
+            })
+        }
+
+
+
+        invia_ciclo_lavoro.addEventListener("click", () => {
+          
+            let commessa = nome_commessa.value;
+            if (commessa != "") {
+
+                cl.object_azienda.azienda = azienda;
+                cl.object_azienda.note = document.getElementById("note").value;
+                invia_ciclo_lavoro.disabled = true;
+                cl.inviaCicloLavoro();
+            } else {
+                alert("Inserisci il nome della commessa");
+                nome_commessa.classList.add("input-error");
+                commessHelp.classList.add("text-red-500");
+                //input-error
+            }
+        });
+
+        nome_commessa.addEventListener('keyup', () => {
+            if (nome_commessa.value != "") {
+                nome_commessa.classList.remove("input-error");
+                commessHelp.classList.remove("text-red-500");
+            }
+        });
+
+
+    </script>
+}

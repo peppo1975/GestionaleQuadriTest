@@ -1,0 +1,32 @@
+﻿<!-- The Modal -->
+<div id="loginModal" class="modals-login">
+    <!-- Modal content -->
+    <div class="modal-contents">
+        <div class="modal-header">
+        </div>
+
+        <div class="modal-body" id="modal-body">
+            <h3>Nome operatore</h3>
+
+            <!-- Nuovo input -->
+            @*<input type="text" id="userInput" placeholder="Inserisci qualcosa..." />*@
+            <input type="text" class="form-control" id="userInput" placeholder="Username"  style="width:50%;">
+            -----
+            <input type="text" class="form-control" id="passInput" placeholder="Password"  style="width:50%;">
+           
+            <!-- Pulsante OK -->
+            <button id="okButton">OK</button>
+        </div>
+
+        <div class="modal-footer">
+            @* <h3>Modal Footer</h3> *@
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById("okButton").addEventListener("click", function() {
+        var value = document.getElementById("userInput").value;
+        alert("Hai inserito: " + value);
+    });
+</script>

@@ -1,0 +1,103 @@
+﻿@page
+@model GestionaleQuadriTest.Views.Shared.Sections.Modal._Modal_4Model
+@{
+    <div id="myModal4" class="modals-quadro">
+        <!-- Modal content -->
+        <div class="modal-contents-quadro">
+            <div class="modal-header">
+                @*<span class="close">&times;</span>*@
+                <h5 id="nome-quadro-edit">MODIFICA QUADRO</h5>
+
+                <button type="button" class="btn-close close" data-bs-dismiss="modals" aria-label="Close"></button>
+            </div>
+            <!--<div class="modal-body" id="modal-body-4">-->
+            @*<iframe id="view-pdf" src="" width="100%" height="700"></iframe>*@
+            @*<embed id="view-pdf" src="" type="application/pdf" />*@
+            <!--</div>-->
+        <div class="modal-body modal-body-edit-quadro" id="modal-body-4">
+
+
+
+
+            <div class="form-group">
+                <label for="exampleInputEmail1">Nome quadro</label>
+                <input type="text" class="form-control edit-quadro-input" id="nome_quadro" value="">
+                <!--<small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small>-->
+            </div>
+
+            @*secsun*@
+            <div class="form-group secsun-input">
+                <label for="exampleInputPassword1">Identificativo quadro - secsun</label>
+                <input type="text" class="form-control edit-quadro-input" id="identificativo_quadro" placeholder="" required="" autocomplete="off" value="">
+            </div>
+            @*-----*@
+
+            <div class="form-group bticino-input">
+                <label for="exampleInputPassword1">N.ordine (ciclo lavoro) - bticino</label>
+                <input type="text" class="form-control edit-quadro-input" id="num_preventivo" placeholder="" required="" autocomplete="off" value="">
+            </div>
+
+            <div class="form-group bticino-input">
+                <label for="exampleInputPassword1">N.ordine (Bticino) - bticino</label>
+                <input type="text" class="form-control edit-quadro-input" id="num_ordine_bticino" placeholder="" required="" autocomplete="off" value="">
+            </div>
+
+            <div class="form-group bticino-input">
+                <label for="exampleInputPassword1">ODL - bticino</label>
+                <input type="text" class="form-control edit-quadro-input" id="odl" placeholder="" required="" autocomplete="off" value="">
+            </div>
+
+            <div class="form-group">
+                <label for="exampleInputPassword1">Note quadro</label>
+                <textarea type="text" class="form-control  form-control-sm edit-quadro-input" id="note" rows="2"></textarea>
+            </div>
+
+
+
+            <hr>
+
+            <div class="form-group">
+                <label>Posizione morsettiera</label>
+                <select class="form-control  form-control-sm edit-quadro-input" id="posizione_morsettiera">
+                    <option value="0" selected="">---</option>
+                    <option value="1">ALTO</option>
+                    <option value="2">BASSO</option>
+                    <option value="3">ALTO-BASSO</option>
+                    <option value="4">NO-MORSETTIERA</option>
+                </select>
+            </div>
+
+
+
+            <div class="form-group">
+                <label>Posizione risalita</label>
+                <select class="form-control  form-control-sm edit-quadro-input" id="posizione_risalita">
+                    <option value="0" selected="">---</option>
+                    <option value="1">DX</option>
+                    <option value="2">SX</option>
+                    <option value="3">SX-DX</option>
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label>Note arrivo linea</label>
+                <textarea type="text" class="form-control  form-control-sm edit-quadro-input" id="note_arrivo_linea" rows="2"></textarea>
+            </div>
+
+            <hr />
+            <div class="row">
+                <div class="col-lg" style="text-align:right">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Annulla</button>
+                    <button type="button" value="" class="btn btn-primary" id="edit_quadro_save">Modifica</button>
+                </div>
+            </div>
+    
+            <hr />
+        </div>
+            <div class="modal-footer">
+                @* <h3>Modal Footer</h3> *@
+            </div>
+        </div>
+    </div>
+}

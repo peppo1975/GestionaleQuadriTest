@@ -1,0 +1,12 @@
+ALTER TABLE `commesse` CHANGE `data_ciclo_lavoro` `data_ciclo_lavoro` DATETIME NULL;
+UPDATE `commesse` SET `data_ciclo_lavoro` = NULL WHERE `commesse`.`data_ciclo_lavoro` = '0000-00-00 00:00:00';
+
+
+
+ALTER TABLE `quadri` CHANGE `data_ordine_materiali` `data_ordine_materiali` DATE NULL, CHANGE `data_disponibilita_materiali` `data_disponibilita_materiali` DATE NULL, CHANGE `data_invio_approvazione` `data_invio_approvazione` DATE NULL, CHANGE `data_ricezione_approvazione` `data_ricezione_approvazione` DATE NULL, CHANGE `data_consegna` `data_consegna` DATE NULL, CHANGE `data_spedizione` `data_spedizione` DATE NULL;
+UPDATE `quadri` SET `data_ordine_materiali` = NULL WHERE `quadri`.`data_ordine_materiali` = '0000-00-00';
+UPDATE `quadri` SET `data_disponibilita_materiali` = NULL WHERE `quadri`.`data_disponibilita_materiali` = '0000-00-00';
+UPDATE `quadri` SET `data_invio_approvazione` = NULL WHERE `quadri`.`data_invio_approvazione` = '0000-00-00';
+UPDATE `quadri` SET `data_ricezione_approvazione` = NULL WHERE `quadri`.`data_ricezione_approvazione` = '0000-00-00';
+UPDATE `quadri` SET `data_consegna` = NULL WHERE `quadri`.`data_consegna` = '0000-00-00';
+UPDATE `quadri` SET `data_spedizione` = NULL WHERE `quadri`.`data_spedizione` = '0000-00-00';
